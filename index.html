@@ -1,18 +1,114 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Penguin Studio</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { min-height: 100svh; margin: 0; display: grid; place-content: center; text-align: center; font-family: system-ui, sans-serif; }
-  </style>
+<meta charset="utf-8">
+<title>Penguin Studio</title>
+<meta name="claude:search" content="Sitio web de un estudio de Minecraft, en versión demo. Tiene portada negra con el nombre del estudio, presentación, carrusel de proyectos, videos, equipo y contacto. Los textos e imágenes son de relleno. También: página de estudio de juegos, portafolio, landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Penguin Studio: proyectos, videos, equipo y contacto.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="barra-fila">
+    <a class="marca" href="#inicio">Penguin Studio</a>
+    <nav aria-label="Principal">
+      <button class="menu-boton" type="button" popovertarget="menu" aria-controls="menu">Menú</button>
+      <ul id="menu" class="menu" popover="auto">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada" id="inicio">
     <h1>Penguin Studio</h1>
-    <p>Sitio en construcción.</p>
-  </main>
+    <p>Aquí va la frase corta que explica qué hace el estudio.</p>
+    <div class="acciones">
+      <a class="boton" href="#proyectos">Ver proyectos</a>
+      <a class="boton suave" href="#contacto">Contacto</a>
+    </div>
+  </section>
+
+  <section class="nosotros" id="nosotros">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p>Aquí va la presentación del estudio: qué hacen, desde cuándo y para quién trabajan. Con dos o tres frases alcanza.</p>
+      <p>En la imagen puede ir un video de presentación.</p>
+    </div>
+    <img src="img/nosotros.webp" width="1200" height="800" alt="Cabaña de bloques iluminada en un bosque nevado de noche">
+  </section>
+
+  <section class="carrusel" id="proyectos" aria-roledescription="carrusel" aria-labelledby="t-proyectos">
+    <div class="carrusel-cabeza">
+      <h2 id="t-proyectos">Proyectos</h2>
+      <div class="flechas">
+        <button type="button" data-paso="-1" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-paso="1" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="pista" tabindex="0" role="group" aria-label="Lista de proyectos">
+      <article role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+        <img src="img/aldea.webp" width="1600" height="900" alt="Aldea nevada de bloques al atardecer">
+        <div><h3>Primer proyecto</h3><p>Aquí va una descripción corta: qué fue, cuándo se hizo y quiénes participaron.</p></div>
+      </article>
+      <article role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+        <img src="img/arena.webp" width="1600" height="900" alt="Arena de hielo con gradas azules y blancas" loading="lazy">
+        <div><h3>Segundo proyecto</h3><p>Aquí va una descripción corta: qué fue, cuándo se hizo y quiénes participaron.</p></div>
+      </article>
+      <article role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+        <img src="img/cueva.webp" width="1600" height="900" alt="Cueva de hielo iluminada con faroles" loading="lazy">
+        <div><h3>Tercer proyecto</h3><p>Aquí va una descripción corta: qué fue, cuándo se hizo y quiénes participaron.</p></div>
+      </article>
+    </div>
+    <p class="oculto" role="status" aria-live="polite"></p>
+    <nav class="marcas" aria-label="Elegir proyecto"></nav>
+  </section>
+
+  <section id="videos">
+    <h2>Videos</h2>
+    <div class="videos">
+      <figure><img src="img/video1.webp" width="960" height="540" alt="" loading="lazy"><figcaption>Primer video</figcaption></figure>
+      <figure><img src="img/video2.webp" width="960" height="540" alt="" loading="lazy"><figcaption>Segundo video</figcaption></figure>
+      <figure><img src="img/video3.webp" width="960" height="540" alt="" loading="lazy"><figcaption>Tercer video</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="equipo">
+    <h2>Equipo</h2>
+    <ul class="equipo">
+      <li><span>Foto</span><h3>Nombre</h3><p>Qué hace en el estudio</p></li>
+      <li><span>Foto</span><h3>Nombre</h3><p>Qué hace en el estudio</p></li>
+      <li><span>Foto</span><h3>Nombre</h3><p>Qué hace en el estudio</p></li>
+      <li><span>Foto</span><h3>Nombre</h3><p>Qué hace en el estudio</p></li>
+    </ul>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <h2>Contacto</h2>
+    <p>Aquí van los enlaces reales del estudio.</p>
+    <dl>
+      <div><dt>Discord</dt><dd>Falta el enlace</dd></div>
+      <div><dt>Instagram</dt><dd>Falta el enlace</dd></div>
+      <div><dt>YouTube</dt><dd>Falta el enlace</dd></div>
+      <div><dt>Correo</dt><dd>Falta la dirección</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <strong>Penguin Studio</strong>
+  <span>Demo con textos e imágenes de relleno.</span>
+</footer>
+<script type="module" src="script.js"></script>
 </body>
 </html>
