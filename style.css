@@ -45,7 +45,7 @@ section{padding:clamp(48px,7vw,104px) var(--lado)}
 .hueco{display:grid;place-items:center;aspect-ratio:16/9;background:var(--panel);color:var(--tenue)}
 
 .nosotros{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.nosotros h2{margin-bottom:22px}.nosotros .hueco{aspect-ratio:3/2}
+.nosotros h2{margin-bottom:22px}.nosotros p{font-size:clamp(18px,1.6vw,21px)}.nosotros .hueco{aspect-ratio:3/2}
 
 .carrusel-cabeza{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
 .flechas{display:flex;gap:10px}
