@@ -23,6 +23,34 @@ menu.addEventListener('click', (e) => {
   if (e.target.closest('a') && menu.hasAttribute('popover')) menu.hidePopover();
 });
 
+// Animaciones al bajar: lo que todavía no se ve entra cuando llega a la pantalla.
+const pinguino = document.querySelector('.pinguino');
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const piezas = document.querySelectorAll('.fila > *, .proximo > div, #equipo h2, .equipo li, .contacto > *');
+  const vigia = new IntersectionObserver((entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (!isIntersecting) continue;
+      vigia.unobserve(target);
+      target.classList.remove('oculta');
+      if (target === pinguino) target.classList.add('camina');
+    }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.equipo li').forEach((li, i) => li.style.setProperty('--espera', `${i * 0.12}s`));
+  for (const pieza of [...piezas, pinguino]) {
+    if (pieza.getBoundingClientRect().top < innerHeight) continue;
+    if (pieza !== pinguino) pieza.classList.add('revelar');
+    pieza.classList.add('oculta');
+    vigia.observe(pieza);
+  }
+  // Si alguien llega con el teclado, el contenido se muestra enseguida.
+  document.addEventListener('focusin', (e) => e.target.closest('.oculta')?.classList.remove('oculta'));
+  pinguino.addEventListener('pointerdown', () => {
+    pinguino.classList.remove('camina', 'salta');
+    void pinguino.getBoundingClientRect();
+    pinguino.classList.add('salta');
+  });
+}
+
 // Fotos del equipo: el avatar actual de Discord, leído con Lanyard.
 // Si no responde o la persona no está en su servidor, queda lo que ya había en el espacio.
 async function ponerAvatar(espacio) {
