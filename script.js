@@ -73,3 +73,20 @@ pista.addEventListener('scroll', () => {
 carrusel.querySelectorAll('[data-paso]').forEach((b) =>
   b.addEventListener('click', () => ir((destino ?? actual()) + Number(b.dataset.paso))));
 marcar(0);
+
+// Fotos del equipo: el avatar actual de Discord, leído con Lanyard.
+// Si no responde o la persona no está en su servidor, queda lo que ya había en el espacio.
+async function ponerAvatar(espacio) {
+  const id = espacio.dataset.discord;
+  const r = await fetch(`https://api.lanyard.rest/v1/users/${id}`, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) return;
+  const avatar = (await r.json())?.data?.discord_user?.avatar;
+  if (!/^(a_)?[0-9a-f]{32}$/.test(avatar ?? '')) return;
+  const foto = new Image(512, 512);
+  foto.alt = `Foto de ${espacio.dataset.nombre}`;
+  foto.src = `https://cdn.discordapp.com/avatars/${id}/${avatar}.png?size=512`;
+  await foto.decode();
+  espacio.replaceChildren(foto);
+}
+document.querySelectorAll('[data-discord]').forEach((espacio) =>
+  ponerAvatar(espacio).catch((e) => console.warn('Avatar de Discord no disponible:', e.message)));
