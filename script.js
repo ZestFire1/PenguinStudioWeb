@@ -26,7 +26,7 @@ menu.addEventListener('click', (e) => {
 // Animaciones al bajar: lo que todavía no se ve entra cuando llega a la pantalla.
 const pinguino = document.querySelector('.pinguino');
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const piezas = document.querySelectorAll('.fila > *, .proximo > div, #equipo h2, .equipo li, .contacto > *');
+  const piezas = document.querySelectorAll('.fila > *, .proximo > div, .launcher > div, #equipo h2, .equipo li, .contacto > *');
   const vigia = new IntersectionObserver((entradas) => {
     for (const { target, isIntersecting } of entradas) {
       if (!isIntersecting) continue;
