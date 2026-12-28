@@ -48,20 +48,21 @@ section{padding:clamp(48px,7vw,104px) var(--lado)}
 .pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
 .pista::-webkit-scrollbar{display:none}
 .pista article{flex:0 0 100%;scroll-snap-align:center;display:grid;background:var(--panel)}
-.pista img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.pista article div{padding:clamp(20px,2.6vw,34px)}
+.lamina-texto{padding:clamp(20px,2.6vw,34px)}
 .pista h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:10px}
 .marcas{display:flex;justify-content:center;margin-top:18px}
 .marcas button{height:44px;padding:0 6px;border:0;background:none;cursor:pointer}
 .marcas button::before{content:"";display:block;width:14px;height:14px;border-radius:7px;background:#7f8da0}
 .marcas button[aria-current=true]::before{width:42px;background:var(--acento)}
 
+.hueco{display:grid;place-items:center;aspect-ratio:16/9;background:var(--panel);color:var(--tenue)}
+.pista .hueco{background:#1b222d}
+
 #videos h2,#equipo h2{margin-bottom:28px}
 .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.videos img{width:100%}
 figcaption{padding-top:14px;font-weight:500;font-size:18px}
 .equipo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.equipo span{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:16px;background:var(--panel);color:var(--tenue)}
+.equipo .hueco{aspect-ratio:4/5;margin-bottom:16px}
 .contacto{background:var(--panel)}
 .contacto>p{margin:16px 0 32px}
 dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
