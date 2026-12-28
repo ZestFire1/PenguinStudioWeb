@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Penguin Studio</title>
-<meta name="claude:search" content="Sitio web de un estudio que hace eventos de Minecraft, en versión demo. Tiene logo de un pingüino blanco, portada negra con el nombre del estudio, presentación, aviso del próximo evento, videos, equipo y contacto. Los videos todavía son espacios por completar. También: página de estudio de juegos, página de eventos, landing page.">
+<meta name="claude:search" content="Sitio web de un estudio que hace eventos de Minecraft. Tiene logo de un pingüino blanco, portada negra con el nombre del estudio, presentación, aviso del próximo evento, videos, equipo y contacto. También: página de estudio de juegos, página de eventos, landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Penguin Studio hace eventos de Minecraft con amor y paciencia. Entra a nuestro Discord y entérate del próximo.">
 <meta name="theme-color" content="#000000">
@@ -42,12 +42,9 @@
     </div>
   </section>
 
-  <section class="nosotros" id="nosotros">
-    <div>
-      <h2>Quiénes somos</h2>
-      <p>Somos un estudio que hace eventos de Minecraft con amor y paciencia. Nos mueve el amor al arte, y a cada evento le damos el tiempo que merece.</p>
-    </div>
-    <div class="hueco">Foto o video del estudio</div>
+  <section class="fila" id="nosotros">
+    <h2>Quiénes somos</h2>
+    <p>Somos un estudio que hace eventos de Minecraft con amor y paciencia. Nos mueve el amor al arte, y a cada evento le damos el tiempo que merece.</p>
   </section>
 
   <section class="proximo" id="eventos">
@@ -59,12 +56,11 @@
     <img src="img/logo.svg" width="628" height="763" alt="" loading="lazy">
   </section>
 
-  <section id="videos">
+  <section class="fila" id="videos">
     <h2>Videos</h2>
-    <div class="videos">
-      <figure><div class="hueco">Video</div><figcaption>Primer video</figcaption></figure>
-      <figure><div class="hueco">Video</div><figcaption>Segundo video</figcaption></figure>
-      <figure><div class="hueco">Video</div><figcaption>Tercer video</figcaption></figure>
+    <div>
+      <p>Síguenos en YouTube para ver nuestros videos.</p>
+      <a class="boton" href="https://www.youtube.com/channel/UCrNHnLhPc0eaIpUIygW-b4Q" target="_blank" rel="noopener">Ver el canal</a>
     </div>
   </section>
 
@@ -72,7 +68,7 @@
     <h2>Equipo</h2>
     <ul class="equipo">
       <li>
-        <span class="hueco" data-discord="1282751171114827792" data-nombre="ZestDeAura"><img src="img/zestdeaura.webp" width="512" height="512" alt="Foto de ZestDeAura" loading="lazy"></span>
+        <span class="foto" data-discord="1282751171114827792" data-nombre="ZestDeAura"><img src="img/zestdeaura.webp" width="512" height="512" alt="Foto de ZestDeAura" loading="lazy"></span>
         <div>
           <h3>ZestDeAura</h3>
           <p class="cargo">Creador de Penguin Studio</p>
@@ -80,7 +76,7 @@
         </div>
       </li>
       <li>
-        <span class="hueco" data-discord="757630981950799932" data-nombre="EricReck"><img src="img/ericreck.webp" width="512" height="512" alt="Foto de EricReck" loading="lazy"></span>
+        <span class="foto" data-discord="757630981950799932" data-nombre="EricReck"><img src="img/ericreck.webp" width="512" height="512" alt="Foto de EricReck" loading="lazy"></span>
         <div>
           <h3>EricReck</h3>
           <p class="cargo">Creador y director de Penguin Studio</p>
@@ -92,12 +88,10 @@
 
   <section class="contacto" id="contacto">
     <h2>Contacto</h2>
-    <p>Escríbenos en Discord.</p>
+    <p>Escríbenos en Discord o síguenos en YouTube.</p>
     <dl>
       <div><dt>Discord</dt><dd><a href="https://discord.gg/XYzqqC6Rh3" target="_blank" rel="noopener">Entrar al servidor</a></dd></div>
-      <div><dt>Instagram</dt><dd>Falta el enlace</dd></div>
-      <div><dt>YouTube</dt><dd>Falta el enlace</dd></div>
-      <div><dt>Correo</dt><dd>Falta la dirección</dd></div>
+      <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/channel/UCrNHnLhPc0eaIpUIygW-b4Q" target="_blank" rel="noopener">Ver el canal</a></dd></div>
     </dl>
   </section>
 </main>

@@ -42,23 +42,21 @@ section{padding:clamp(48px,7vw,104px) var(--lado)}
 .suave{background:var(--panel);color:#fff}
 .suave:hover{background:#222b37}
 
-.hueco{display:grid;place-items:center;aspect-ratio:16/9;background:var(--panel);color:var(--tenue)}
 
-.nosotros{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-.nosotros h2{margin-bottom:22px}.nosotros p{font-size:clamp(18px,1.6vw,21px)}.nosotros .hueco{aspect-ratio:3/2}
+.fila{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(18px,5vw,72px);align-items:start}
+.fila p{font-size:clamp(19px,2.1vw,28px);line-height:1.5;max-width:36em}
+.fila .boton{margin-top:26px}
 
 .proximo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
 .proximo h2{font-size:clamp(32px,5.6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
 .proximo p{margin:22px 0 28px;font-size:clamp(18px,1.6vw,21px)}
 .proximo img{width:100%;max-width:260px;justify-self:end}
 
-#videos h2,#equipo h2{margin-bottom:28px}
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-figcaption{padding-top:14px;font-weight:500;font-size:18px}
+#equipo h2{margin-bottom:28px}
 .equipo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .equipo li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2.4vw,34px);align-items:center;padding:clamp(18px,2.4vw,34px);background:var(--panel)}
-.equipo .hueco{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b222d}
-.equipo .hueco img{width:100%;height:100%;object-fit:cover}
+.equipo .foto{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b222d}
+.equipo .foto img{width:100%;height:100%;object-fit:cover}
 .equipo h3{font-family:var(--titulo);font-size:clamp(18px,1.9vw,26px);letter-spacing:-.02em}
 .equipo .cargo{margin:10px 0 12px;color:var(--acento);font-weight:500;line-height:1.35}
 .contacto{background:var(--panel)}
@@ -71,7 +69,7 @@ footer strong{color:#fff}
 
 @media(max-width:760px){
   .proximo img{display:none}
-  .nosotros,.proximo,.videos,.equipo{grid-template-columns:minmax(0,1fr)}
+  .fila,.proximo,.equipo{grid-template-columns:minmax(0,1fr)}
   dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
