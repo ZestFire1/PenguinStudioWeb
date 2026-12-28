@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Penguin Studio</title>
-<meta name="claude:search" content="Sitio web de un estudio que hace eventos de Minecraft, en versión demo. Tiene logo de un pingüino blanco, portada negra con el nombre del estudio, presentación, carrusel de proyectos, videos, equipo y contacto. Los proyectos y videos todavía son espacios por completar. También: página de estudio de juegos, portafolio, landing page.">
+<meta name="claude:search" content="Sitio web de un estudio que hace eventos de Minecraft, en versión demo. Tiene logo de un pingüino blanco, portada negra con el nombre del estudio, presentación, aviso del próximo evento, videos, equipo y contacto. Los videos todavía son espacios por completar. También: página de estudio de juegos, página de eventos, landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Penguin Studio hace eventos de Minecraft con amor y paciencia. Conoce los proyectos, los videos y el equipo.">
+<meta name="description" content="Penguin Studio hace eventos de Minecraft con amor y paciencia. Entra a nuestro Discord y entérate del próximo.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
       <button class="menu-boton" type="button" popovertarget="menu" aria-controls="menu">Menú</button>
       <ul id="menu" class="menu" popover="auto">
         <li><a href="#nosotros">Nosotros</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#eventos">Eventos</a></li>
         <li><a href="#videos">Videos</a></li>
         <li><a href="#equipo">Equipo</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -37,7 +37,7 @@
     <h1>Penguin Studio</h1>
     <p>Paciencia, tiempo y vida</p>
     <div class="acciones">
-      <a class="boton" href="#proyectos">Ver proyectos</a>
+      <a class="boton" href="#eventos">Próximo evento</a>
       <a class="boton suave" href="#contacto">Contacto</a>
     </div>
   </section>
@@ -50,30 +50,13 @@
     <div class="hueco">Foto o video del estudio</div>
   </section>
 
-  <section class="carrusel" id="proyectos" aria-roledescription="carrusel" aria-labelledby="t-proyectos">
-    <div class="carrusel-cabeza">
-      <h2 id="t-proyectos">Proyectos</h2>
-      <div class="flechas">
-        <button type="button" data-paso="-1" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" data-paso="1" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
+  <section class="proximo" id="eventos">
+    <div>
+      <h2>Estamos preparando un evento</h2>
+      <p>Todavía no podemos contar mucho. Entra a nuestro Discord y entérate antes que nadie.</p>
+      <a class="boton" href="https://discord.gg/XYzqqC6Rh3" target="_blank" rel="noopener">Entrar al Discord</a>
     </div>
-    <div class="pista" tabindex="0" role="group" aria-label="Lista de proyectos">
-      <article role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
-        <div class="hueco">Imagen del proyecto</div>
-        <div class="lamina-texto"><h3>Primer proyecto</h3><p>Aquí va una descripción corta: qué fue, cuándo se hizo y quiénes participaron.</p></div>
-      </article>
-      <article role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
-        <div class="hueco">Imagen del proyecto</div>
-        <div class="lamina-texto"><h3>Segundo proyecto</h3><p>Aquí va una descripción corta: qué fue, cuándo se hizo y quiénes participaron.</p></div>
-      </article>
-      <article role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
-        <div class="hueco">Imagen del proyecto</div>
-        <div class="lamina-texto"><h3>Tercer proyecto</h3><p>Aquí va una descripción corta: qué fue, cuándo se hizo y quiénes participaron.</p></div>
-      </article>
-    </div>
-    <p class="oculto" role="status" aria-live="polite"></p>
-    <nav class="marcas" aria-label="Elegir proyecto"></nav>
+    <img src="img/logo.svg" width="628" height="763" alt="" loading="lazy">
   </section>
 
   <section id="videos">
