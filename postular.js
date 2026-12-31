@@ -18,6 +18,7 @@ function mostrarMensaje(titulo, texto) {
 const controles = [...formulario.querySelectorAll('[data-error]')];
 
 function esValido(control) {
+  if (control.disabled) return true;
   if (control.type === 'radio') return control.validity.valid;
   const largo = control.value.trim().length;
   return largo >= Math.max(1, control.minLength ?? 1);
@@ -55,6 +56,15 @@ formulario.addEventListener('input', ({ target }) => {
   if (control?.hasAttribute('data-mal') && esValido(control)) marcar(control);
 });
 
+// "Otra cosa" abre un campo para escribir cuál.
+const { puesto, otro } = formulario.elements;
+function ajustarOtro() {
+  otro.disabled = puesto.value !== 'otra';
+  document.getElementById('campo-otro').hidden = otro.disabled;
+}
+puesto.addEventListener('change', ajustarOtro);
+ajustarOtro();
+
 formulario.addEventListener('submit', async (e) => {
   e.preventDefault();
   fallo.textContent = '';
@@ -63,6 +73,8 @@ formulario.addEventListener('submit', async (e) => {
 
   const datos = { estado: 'pendiente' };
   for (const [nombre, valor] of new FormData(formulario)) datos[nombre] = valor.trim();
+  if (datos.otro) datos.puesto = datos.otro;
+  delete datos.otro;
   const fields = Object.fromEntries(Object.entries(datos).map(([k, v]) => [k, { stringValue: v }]));
 
   boton.disabled = true;
