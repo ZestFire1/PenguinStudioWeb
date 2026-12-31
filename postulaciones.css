@@ -52,3 +52,9 @@ dialog form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin
 dialog .suave{background:#273242}
 #resumen{outline:0}
 form>.ayuda{margin-bottom:20px}
+.ficha{width:min(100% - 32px,680px);max-height:calc(100dvh - 32px);background:#000}
+.ficha dl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px}
+.ficha dt{margin-bottom:8px;font-size:18px}
+.ficha dd{min-height:52px;padding:12px 14px;border:1px solid #77869a;border-radius:8px;background:var(--panel);color:#fff;white-space:pre-line}
+.ficha dd a{display:inline;min-height:0}
+.ficha .vacia{color:var(--tenue)}

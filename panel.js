@@ -17,6 +17,8 @@ function mostrarEntrada(texto = '') {
   lista.replaceChildren();
   $('resumen').textContent = '';
   if ($('borrar').open) $('borrar').close('no');
+  if ($('ficha').open) $('ficha').close();
+  $('ficha-respuestas').replaceChildren();
   $('panel').hidden = $('salir').hidden = true;
   entrada.hidden = false;
   $('fallo-entrada').textContent = texto;
@@ -76,6 +78,37 @@ function crear(etiqueta, clase, texto) {
 const formatoFecha = new Intl.DateTimeFormat('es', { dateStyle: 'long', timeStyle: 'short' });
 const NOMBRES = { pendiente: 'Pendiente', aceptada: 'Aceptada', rechazada: 'Rechazada' };
 
+function crearEnlace(texto) {
+  const esWeb = /^https?:\/\//i.test(texto) && URL.canParse(texto);
+  const enlace = crear(esWeb ? 'a' : 'span', '', texto);
+  if (esWeb) Object.assign(enlace, { href: texto, target: '_blank', rel: 'noopener noreferrer nofollow' });
+  return enlace;
+}
+
+// Las mismas preguntas y el mismo orden que en postular.html.
+const PREGUNTAS = {
+  discord: 'Usuario de Discord',
+  minecraft: 'Nombre en Minecraft',
+  edad: 'Edad',
+  puesto: '¿Qué te gustaría hacer?',
+  motivo: 'Cuéntanos de ti',
+  enlace: 'Enlace a tus trabajos o canal (opcional)',
+};
+
+function verFormulario(p) {
+  $('ficha-titulo').textContent = `Postulación de ${p.discord}`;
+  $('ficha-fecha').textContent = `${NOMBRES[p.estado]}. Enviada el ${formatoFecha.format(p.fecha)}.`;
+  $('ficha-respuestas').replaceChildren(...Object.entries(PREGUNTAS).map(([campo, pregunta]) => {
+    const grupo = crear('div');
+    const respuesta = crear('dd', p[campo] ? '' : 'vacia');
+    respuesta.append(p[campo] ? crearEnlace(p[campo]) : 'Sin respuesta');
+    grupo.append(crear('dt', '', pregunta), respuesta);
+    return grupo;
+  }));
+  $('ficha').showModal();
+  $('ficha').scrollTop = 0;
+}
+
 function tarjeta(p) {
   const li = crear('li', 'postulacion');
   const cabeza = crear('div', 'cabeza');
@@ -84,11 +117,8 @@ function tarjeta(p) {
   li.append(crear('p', 'datos', `Minecraft: ${p.minecraft}. Edad: ${p.edad}. Enviada el ${formatoFecha.format(p.fecha)}.`));
   li.append(crear('p', 'motivo', p.motivo));
   if (p.enlace) {
-    const esWeb = /^https?:\/\//i.test(p.enlace) && URL.canParse(p.enlace);
-    const enlace = crear(esWeb ? 'a' : 'span', '', p.enlace);
-    if (esWeb) Object.assign(enlace, { href: p.enlace, target: '_blank', rel: 'noopener noreferrer nofollow' });
     const linea = crear('p', 'enlace');
-    linea.append(enlace);
+    linea.append(crearEnlace(p.enlace));
     li.append(linea);
   }
   const acciones = crear('div', 'botones');
@@ -99,6 +129,7 @@ function tarjeta(p) {
     b.addEventListener('click', accion);
     acciones.append(b);
   };
+  agregar('Ver formulario', () => verFormulario(p));
   if (p.estado !== 'aceptada') agregar('Aceptar', () => cambiarEstado(p, 'aceptada', acciones));
   if (p.estado !== 'rechazada') agregar('Rechazar', () => cambiarEstado(p, 'rechazada', acciones));
   if (p.estado !== 'pendiente') agregar('Volver a pendiente', () => cambiarEstado(p, 'pendiente', acciones));
