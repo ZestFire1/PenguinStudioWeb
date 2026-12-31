@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo esta cuenta puede ver las postulaciones, aunque otra persona cree una cuenta.
+    function esEquipo() {
+      return request.auth != null && request.auth.token.email == 'penguin-equipo@example.com';
+    }
+
+    function texto(campo, minimo, maximo) {
+      return request.resource.data[campo] is string
+        && request.resource.data[campo].size() >= minimo
+        && request.resource.data[campo].size() <= maximo;
+    }
+
+    match /postulaciones/{id} {
+      // Cualquiera puede enviar una, con estos campos exactos y siempre como pendiente.
+      allow create: if request.resource.data.keys().hasOnly(['discord', 'minecraft', 'edad', 'puesto', 'motivo', 'enlace', 'estado'])
+        && texto('discord', 2, 40)
+        && texto('minecraft', 2, 40)
+        && request.resource.data.edad in ['Menos de 16', '16 o 17', '18 o más']
+        && texto('puesto', 1, 40)
+        && texto('motivo', 20, 1000)
+        && texto('enlace', 0, 300)
+        && request.resource.data.estado == 'pendiente';
+
+      allow read, delete: if esEquipo();
+
+      // El equipo solo cambia el estado, no lo que escribió la persona.
+      allow update: if esEquipo()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
+        && request.resource.data.estado in ['pendiente', 'aceptada', 'rechazada'];
+    }
+  }
+}

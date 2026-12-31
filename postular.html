@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Postularme | Penguin Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Postúlate para participar en los eventos de Minecraft de Penguin Studio o para sumarte al equipo.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="postulaciones.css">
+</head>
+<body>
+<header class="barra">
+  <div class="barra-fila">
+    <a class="marca" href="index.html"><img src="img/logo.svg" width="628" height="763" alt="">Penguin Studio</a>
+    
+  </div>
+</header>
+
+<main class="hoja">
+  <h1>Postúlate</h1>
+  <p class="intro" id="intro">Juega en nuestros eventos o ayúdanos a hacerlos. Si nos interesa tu postulación, te escribimos por Discord.</p>
+  <noscript><p class="aviso">Para enviar el formulario necesitas activar JavaScript.</p></noscript>
+
+  <form id="formulario" method="post" novalidate hidden>
+    <div class="campo">
+      <label for="discord">Usuario de Discord</label>
+      <p class="ayuda" id="discord-ayuda">El nombre de usuario, no el apodo. Por ejemplo: pinguino_16</p>
+      <input id="discord" name="discord" required minlength="2" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="discord-ayuda" data-error="Escribe tu usuario de Discord.">
+    </div>
+    <div class="campo">
+      <label for="minecraft">Nombre en Minecraft</label>
+      <input id="minecraft" name="minecraft" required minlength="2" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-error="Escribe tu nombre en Minecraft.">
+    </div>
+    <fieldset class="campo">
+      <legend>Edad</legend>
+      <div class="opciones">
+        <label><input type="radio" name="edad" value="Menos de 16" required data-error="Elige tu edad."> Menos de 16</label>
+        <label><input type="radio" name="edad" value="16 o 17" required> 16 o 17</label>
+        <label><input type="radio" name="edad" value="18 o más" required> 18 o más</label>
+      </div>
+    </fieldset>
+    <div class="campo">
+      <label for="puesto">¿Qué te gustaría hacer?</label>
+      <select id="puesto" name="puesto" required data-error="Elige una opción de la lista.">
+        <option value="">Elige una opción</option>
+        <option>Jugar en un evento</option>
+        <option>Construcción</option>
+        <option>Programación y mods</option>
+        <option>Moderación</option>
+        <option>Diseño</option>
+        <option>Edición de video</option>
+        <option>Otra cosa</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="motivo">Cuéntanos de ti</label>
+      <p class="ayuda" id="motivo-ayuda">Qué experiencia tienes y por qué quieres participar. Entre 20 y 1000 caracteres.</p>
+      <textarea id="motivo" name="motivo" rows="6" required minlength="20" maxlength="1000" aria-describedby="motivo-ayuda" data-error="Cuéntanos un poco más: al menos 20 caracteres."></textarea>
+    </div>
+    <div class="campo">
+      <label for="enlace">Enlace a tus trabajos o canal (opcional)</label>
+      <input id="enlace" name="enlace" inputmode="url" maxlength="300" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+    </div>
+    <p class="ayuda">Solo el equipo de Penguin Studio ve tu postulación. Si quieres que la borremos, pídelo en nuestro Discord.</p>
+    <p class="aviso" id="fallo" role="alert"></p>
+    <button class="boton" type="submit">Enviar postulación</button>
+  </form>
+
+  <div id="mensaje" class="mensaje" tabindex="-1" hidden>
+    <h2></h2>
+    <p></p>
+    <a class="boton" href="https://discord.gg/XYzqqC6Rh3" target="_blank" rel="noopener">Entrar al Discord</a>
+  </div>
+</main>
+<script type="module" src="postular.js"></script>
+</body>
+</html>

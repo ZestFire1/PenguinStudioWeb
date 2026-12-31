@@ -1,0 +1,54 @@
+[hidden]{display:none!important}
+.hoja{width:min(100% - 2*var(--margen),760px);margin:0 auto;padding-block:clamp(40px,6vw,80px) 96px}
+.hoja h1{font-family:var(--titulo);font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-.03em}
+.intro{margin-top:18px;font-size:clamp(18px,1.6vw,21px)}
+form{margin-top:36px}
+form .boton,.herramientas .boton,.botones .boton,dialog .boton{border:0;font:600 17px Rubik,system-ui,sans-serif;cursor:pointer}
+.boton:disabled{opacity:.6;cursor:progress}
+.campo{margin:0 0 28px;padding:0;border:0}
+.campo>label,legend{display:block;padding:0;margin-bottom:8px;font-size:18px;font-weight:600}
+.ayuda{margin-bottom:10px;font-size:16px}
+.campo input:not([type=radio]),select,textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid #77869a;border-radius:8px;background:var(--panel);color:#fff;font:400 17px/1.5 Rubik,system-ui,sans-serif}
+textarea{resize:vertical}
+.opciones{display:flex;flex-wrap:wrap;gap:4px 24px}
+.opciones label,.casilla{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--acento)}
+.campo [aria-invalid=true]:not([type=radio]){border-color:#ff8f8f}
+.error,.aviso{color:#ff9d9d;font-size:16px}
+.error:not(:empty){margin-top:8px}
+.aviso:not(:empty){margin-block:16px}
+.casilla{margin:-12px 0 18px}
+#entrada{max-width:420px}
+.mensaje{margin-top:36px;outline:0}
+.mensaje p{margin:16px 0 28px;font-size:19px}
+
+.panel{padding:36px 0 0}
+.herramientas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.filtros{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0}
+.filtros input{position:absolute;opacity:0}
+.filtros span{display:flex;align-items:center;min-height:44px;padding-inline:14px;border-radius:6px;cursor:pointer}
+.filtros span:hover{background:var(--panel)}
+.filtros :checked+span{background:#fff;color:#000;font-weight:600}
+.filtros :focus-visible+span{outline:3px solid var(--acento);outline-offset:3px}
+#resumen:not(:empty){margin-top:28px;font-size:19px}
+.lista{display:grid;gap:20px;margin-top:28px}
+.postulacion{padding:clamp(18px,3vw,30px);background:var(--panel);overflow-wrap:anywhere}
+.cabeza{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px}
+.cabeza h2{font-size:clamp(20px,2.4vw,26px)}
+.estado{font-weight:600}
+.pendiente{color:#ffd479}.aceptada{color:#7fe0a3}.rechazada{color:#ff9d9d}
+.puesto{margin-top:8px;color:#fff;font-weight:500}
+.datos{font-size:16px}
+.motivo{margin-top:16px;color:#fff;white-space:pre-line}
+.enlace{margin-top:12px}
+.enlace a{color:var(--acento);text-underline-offset:4px}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.botones .boton{min-height:44px;padding-inline:18px;background:#273242;font-size:16px}
+.botones .boton:hover{background:#35445a}
+dialog{width:min(100% - 32px,460px);padding:28px;border:1px solid var(--linea);border-radius:12px;background:var(--panel);color:#fff;overflow-wrap:anywhere}
+dialog::backdrop{background:rgb(0 0 0/.75)}
+dialog h2{font-size:24px;margin-bottom:12px}
+dialog form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin-top:26px}
+dialog .suave{background:#273242}
+#resumen{outline:0}
+form>.ayuda{margin-bottom:20px}

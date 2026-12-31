@@ -50,6 +50,7 @@ section{padding:clamp(48px,7vw,104px) var(--lado)}
 .proximo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
 .proximo h2{font-size:clamp(32px,5.6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
 .proximo p{margin:22px 0 28px;font-size:clamp(18px,1.6vw,21px)}
+.proximo .boton{margin:0 8px 10px 0}
 .pinguino{width:100%;max-width:260px;justify-self:end;overflow:visible;fill:#fff}
 
 .launcher{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px clamp(28px,6vw,96px);align-items:center;background:var(--panel)}

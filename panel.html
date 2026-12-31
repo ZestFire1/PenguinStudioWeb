@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Postulaciones | Penguin Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="postulaciones.css">
+</head>
+<body>
+<header class="barra">
+  <div class="barra-fila">
+    <a class="marca" href="index.html"><img src="img/logo.svg" width="628" height="763" alt="">Penguin Studio</a>
+    <button class="menu-boton" id="salir" type="button" hidden>Salir</button>
+  </div>
+</header>
+
+<main class="hoja">
+  <h1>Postulaciones</h1>
+  <noscript><p class="aviso">El panel necesita JavaScript.</p></noscript>
+
+  <form id="entrada" method="post" hidden>
+    <input class="oculto" type="email" name="correo" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+    <div class="campo">
+      <label for="clave">Contraseña del equipo</label>
+      <input id="clave" name="clave" type="password" required autocomplete="current-password" enterkeyhint="done">
+    </div>
+    <label class="casilla"><input id="ver" type="checkbox"> Mostrar contraseña</label>
+    <p class="aviso" id="fallo-entrada" role="alert"></p>
+    <button class="boton" type="submit">Entrar</button>
+  </form>
+
+  <section id="panel" class="panel" aria-label="Lista de postulaciones" hidden>
+    <div class="herramientas">
+      <fieldset class="filtros">
+        <legend class="oculto">Mostrar</legend>
+        <label><input type="radio" name="filtro" value="pendiente" checked> <span>Pendientes</span></label>
+        <label><input type="radio" name="filtro" value="aceptada"> <span>Aceptadas</span></label>
+        <label><input type="radio" name="filtro" value="rechazada"> <span>Rechazadas</span></label>
+        <label><input type="radio" name="filtro" value=""> <span>Todas</span></label>
+      </fieldset>
+      <button class="boton suave" id="actualizar" type="button">Actualizar</button>
+    </div>
+    <p class="aviso" id="fallo-panel" role="alert"></p>
+    <p id="resumen" role="status" tabindex="-1"></p>
+    <ul id="lista" class="lista"></ul>
+  </section>
+
+  <p id="cerrado" class="intro" hidden>Falta conectar la base de datos. Completa firebase-config.js con los datos del proyecto.</p>
+</main>
+
+<dialog id="borrar" aria-labelledby="borrar-titulo">
+  <h2 id="borrar-titulo"></h2>
+  <p>Se elimina para siempre y no se puede recuperar.</p>
+  <form method="dialog">
+    <button class="boton suave" value="no" autofocus>Cancelar</button>
+    <button class="boton" value="si">Borrar</button>
+  </form>
+</dialog>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
