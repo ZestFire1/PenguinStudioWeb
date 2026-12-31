@@ -60,6 +60,7 @@ section{padding:clamp(48px,7vw,104px) var(--lado)}
 .launcher .descarga p{font-size:15px}
 .launcher .boton{gap:12px;min-height:60px;font-size:18px}
 .launcher .boton svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.4}
+.launcher img{grid-column:1/-1;width:100%;border:1px solid var(--linea);border-radius:12px}
 .launcher small{grid-column:1/-1;font-size:14px;color:var(--tenue)}
 
 #equipo h2{margin-bottom:28px}
