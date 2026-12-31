@@ -67,6 +67,7 @@ section{padding:clamp(48px,7vw,104px) var(--lado)}
 .equipo li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2.4vw,34px);align-items:center;padding:clamp(18px,2.4vw,34px);background:var(--panel)}
 .equipo .foto{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b222d}
 .equipo .foto img{width:100%;height:100%;object-fit:cover}
+.equipo .sin-foto img{object-fit:contain;padding:20%}
 .equipo h3{font-family:var(--titulo);font-size:clamp(18px,1.9vw,26px);letter-spacing:-.02em}
 .equipo .cargo{margin:10px 0 12px;color:var(--acento);font-weight:500;line-height:1.35}
 .contacto{background:var(--panel)}
@@ -77,6 +78,7 @@ dd a{display:inline-flex;align-items:center;min-height:44px;color:var(--acento);
 footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:28px var(--lado);color:var(--tenue);font-size:15px}
 footer strong{color:#fff}
 
+@media(min-width:761px){.equipo li:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 10px);justify-self:center}}
 @media(max-width:760px){
   .pinguino{width:120px;justify-self:start}
   .fila,.proximo,.equipo,.launcher{grid-template-columns:minmax(0,1fr)}
